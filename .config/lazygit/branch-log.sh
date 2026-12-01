@@ -1,6 +1,6 @@
 #!/bin/sh
 git log --graph --date-order --color=always --abbrev-commit --decorate \
-  --format='%C(bold blue)%h%C(reset) %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- @@%an@@%C(reset)%C(auto)%d%C(reset)' \
+  --format='%C(bold blue)%h%C(reset) %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- @@%an@@%C(reset)%n@@D@@%C(auto)%d%C(reset)' \
   --all "$@" | sed -E \
   -e 's/\(([0-9]+) seconds? ago\)/\1s/' \
   -e 's/\(([0-9]+) minutes? ago\)/\1m/' \

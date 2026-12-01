@@ -1,7 +1,6 @@
 
 # Aliases
 alias git-clean="git fetch --prune origin && git branch --merged main | grep -v -E '^[*+]|^\s*(main|master|dev)$' | xargs -r git branch -d"
-alias configlg='lazygit --work-tree ~ --git-dir ~/.dots'
 alias config='git --git-dir=$HOME/.dots/ --work-tree=$HOME'
 alias tmux="env TERM=xterm-256color tmux"
 alias v='nvim'
@@ -9,14 +8,26 @@ alias lv='(){(export NVIM_APPNAME=lv;export MYVIMRC=~/.config/lazyvim/init.lua;n
 alias lvim='~/.local/bin/lvim '
 alias work='cd ~/projects'
 # ~/.config and ~/.nixos are tracked by the bare ~/.dots repo, not their own repo
-unalias lg 2>/dev/null
-lg() {
+unalias lg lgg configlg configlgg 2>/dev/null
+_run_lazygit() {
+  local bin=$1
+  shift
   if [[ $PWD == ~/.config(|/*) || $PWD == ~/.nixos(|/*) ]] && ! git rev-parse --git-dir &>/dev/null; then
-    lazygit --work-tree ~ --git-dir ~/.dots "$@"
+    "$bin" --work-tree ~ --git-dir ~/.dots "$@"
     return
   fi
-  lazygit "$@"
+  "$bin" "$@"
 }
+# lg: my fork build with the kitty graph command (git.log.graphCmd). lgg: the installed lazygit.
+# configlg / configlgg: the same two for the dotfiles repo.
+_lazygit_fork() {
+  local -x LG_CONFIG_FILE=$HOME/.config/lazygit/config.yml,$HOME/.config/lazygit/graph-cmd.yml
+  ~/projects/personal/lazygit/lazygit "$@"
+}
+lg() { _run_lazygit _lazygit_fork "$@"; }
+lgg() { _run_lazygit lazygit "$@"; }
+configlg() { _lazygit_fork --work-tree ~ --git-dir ~/.dots "$@"; }
+configlgg() { lazygit --work-tree ~ --git-dir ~/.dots "$@"; }
 alias ld='lazydocker'
 alias mk="minikube kubectl --"
 alias k="kubectl"

@@ -56,8 +56,11 @@ return {
     -- NOTE: keycodes follow the casing in the vimdocs. For example, `<Leader>` must be capitalized
     mappings = {
       -- first key is the mode
+      x = { ["<C-z>"] = "<Nop>" },
       n = {
         -- second key is the lefthand side of the map
+
+        ["<C-z>"] = "<Nop>",
 
         -- navigate buffer tabs
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },

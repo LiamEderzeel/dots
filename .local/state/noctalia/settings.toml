@@ -101,7 +101,7 @@ manager_position = "auto"
 panel_placement = "floating"
 
 [plugins]
-enabled = [ "andrewdems/vpn-manager", "rylos/tailnet", "carlocamacho/taildrop", "davemhammer/tailscale" ]
+enabled = [ "davemhammer/tailscale", "rylos/tailnet", "carlocamacho/taildrop", "andrewdems/vpn-manager" ]
 
 [shell]
 lang = "en"
@@ -129,16 +129,16 @@ directory = "/home/liamederzeel/Pictures/Wallpapers"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 18.png"
+    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 1.png"
 
     [wallpaper.last]
-    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 18.png"
+    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 1.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 18.png"
+    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 1.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 18.png"
+    path = "/home/liamederzeel/Pictures/Wallpapers/Palette Wallpaper 5k 1.png"
 
     [[wallpaper.favorite]]
     builtin_palette = "Ayu"

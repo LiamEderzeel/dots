@@ -107,6 +107,26 @@
       ];
     in
     {
+      # remove once nixpkgs ships freecad 26.3
+      nixpkgs.overlays = [
+        (final: prev: {
+          freecad = prev.freecad.overrideAttrs (old: {
+            version = "26.3";
+            # the PySide 6.12 include fix is already upstream in 26.3
+            patches = [ (builtins.head old.patches) ];
+            # 26.3 enables developer tests by default, which need GTest
+            cmakeFlags = old.cmakeFlags ++ [ (prev.lib.cmakeBool "ENABLE_DEVELOPER_TESTS" false) ];
+            src = prev.fetchFromGitHub {
+              owner = "FreeCAD";
+              repo = "FreeCAD";
+              tag = "26.3";
+              fetchSubmodules = true;
+              hash = "sha256-1k41ieCuHppbJJ1obbg0FowaMXXGGFhwaO1qUvRQgQo=";
+            };
+          });
+        })
+      ];
+
       environment.systemPackages = builtins.concatLists [
         unstable
         stable

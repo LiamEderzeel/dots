@@ -324,28 +324,35 @@ hl.window_rule({
 -- VERIFY: "monitor" as a plain integer effect on a window rule (assign-to-monitor-
 -- index) carried over as-is; confirm this still resolves the same way in Lua.
 hl.window_rule({
-	name = "windowrule-2",
+	name = "windowrule-kitty",
 	match = { class = "^(kitty)$" },
 	workspace = 1,
 	monitor = 1,
 })
 
 hl.window_rule({
-	name = "windowrule-3",
+	name = "windowrule-ferdium",
 	match = { class = "^(ferdium)$" },
 	workspace = 2,
 	monitor = 1,
 })
 
 hl.window_rule({
-	name = "windowrule-4",
+	name = "windowrule-signal",
+	match = { class = "^(signal)$" },
+	workspace = 2,
+	monitor = 1,
+})
+
+hl.window_rule({
+	name = "windowrule-firefox",
 	match = { class = "^(firefox)$" },
 	workspace = 6,
 	monitor = 2,
 })
 
 hl.window_rule({
-	name = "windowrule-5",
+	name = "windowrule-pip",
 	match = { title = "^Picture-in-Picture$" },
 	float = true,
 	pin = true,

@@ -1,6 +1,8 @@
 gui:
   showIcons: true
+  nerdFontsVersion: "3"
   showFileTree: false
+  commitGraphStyle: detailed
   theme:
     optionsTextColor:
       - "#3b4261"
@@ -16,9 +18,19 @@ git:
     args: "--no-ff"
   pull:
     mode: "ff-only" # one of 'merge' | 'rebase' | 'ff-only'
+  log:
+    order: "date-order" # one of 'date-order' | 'author-date-order' | 'topo-order' | 'default'
+  # cycle with `|`; delta comes from ~/.nixos/modules/features/dev-tools.nix
+  diffRenderers:
+    - command: delta --config $HOME/.config/delta/catppuccin.gitconfig --features catppuccin-mocha --paging=never
+      name: delta catppuccin
+    - command: delta --config $HOME/.config/delta/catppuccin.gitconfig --features catppuccin-mocha --paging=never --side-by-side
+      name: delta catppuccin side-by-side
+    - type: rawGit
+      name: default
   # branchLogCmd: 'sh -c "$HOME/.config/lazygit/branch-log.sh"'
-  #
-  branchLogCmd: 'sh -c "python3 $HOME/.config/lazygit/branch-log-image.py"'
+  # branchLogCmd: 'sh -c "python3 $HOME/.config/lazygit/branch-log-image.py"'
+  branchLogCmd: 'sh -c "$HOME/projects/personal/lazygit-graph/target/release/lazygit-graph branch-log"'
 
 refresher:
   refreshInterval: 3

@@ -1,3 +1,5 @@
 git:
   log:
-    graphCmd: "python3 $HOME/.config/lazygit/commit-graph.py"
+    graphCmd: "$HOME/projects/personal/lazygit-graph/target/release/lazygit-graph"
+    # The Python version of it:
+    # graphCmd: "python3 $HOME/.config/lazygit/commit-graph.py"

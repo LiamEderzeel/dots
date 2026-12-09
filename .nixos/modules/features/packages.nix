@@ -74,8 +74,8 @@
         xwayland
         xdg-desktop-portal-gtk
         adw-gtk3
-        libsForQt5.qt5.qtquickcontrols2
-        libsForQt5.qt5.qtgraphicaleffects
+        qt5.qtquickcontrols2
+        qt5.qtgraphicaleffects
         fzf
         hyprlock
         hypridle

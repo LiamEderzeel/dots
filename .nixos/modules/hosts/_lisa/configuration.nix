@@ -13,8 +13,8 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  sound.enable = true;
-  hardware.pulseaudio = {
+  services.pipewire.enable = false;
+  services.pulseaudio = {
     enable = true;
     support32Bit = true;
   };

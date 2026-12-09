@@ -80,7 +80,6 @@ export NVM_DIR="$HOME/.nvm"
 [[ ! -r /Users/liamederzeel/.opam/opam-init/init.zsh ]] || source /Users/liamederzeel/.opam/opam-init/init.zsh  > /dev/null 2> /dev/null
 
 # pnpm
-export PNPM_HOME="/Users/liamederzeel/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;

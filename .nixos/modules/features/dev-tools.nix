@@ -24,6 +24,7 @@
         ])
         ++ (with pkgs; [
           git
+          delta
           lazygit
           nix-prefetch-git
           nixd

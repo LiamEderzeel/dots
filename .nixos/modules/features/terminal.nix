@@ -5,6 +5,7 @@
     {
       environment.systemPackages = with pkgs-unstable; [
         kitty
+        ghostty
         neovim
         claude-code
         tmux

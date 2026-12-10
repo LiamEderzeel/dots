@@ -86,7 +86,8 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
-#
+
+
 docker_remove_unamed_volumes () {
   docker volume ls -q | grep -E '^[0-9a-f]{64}$' | xargs docker volume rm
 }
@@ -96,6 +97,10 @@ if exists_in_path tv; then
 else; 
   source_save ~/.fzf.zsh
 fi
+docker-clean ()  {
+  docker system prune -f --filter "until=168h"
+  docker builder prune -f --filter "until=168h"
+}
 
 # zoxide init
 if exists_in_path zoxide; then
